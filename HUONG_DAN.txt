@@ -1,0 +1,70 @@
+SỔ THU CHI - PROJECT ANDROID STUDIO - BẢN 10.1 (versionCode 11, versionName 10.1)
+=============================================================================
+
+THAY ĐỔI SO VỚI BẢN 9 - TÍNH THEO KỲ LƯƠNG
+ - Thêm ô ngày nhận lương (mặc định 12) cạnh ô tháng/năm trên cùng.
+ - "Th11.2026" = kỳ lương nhận ngày 12/11, dùng từ 12/11 đến hết 11/12.
+ - Mở app: chưa tới ngày lương thì hiện kỳ tháng trước, tới ngày lương thì tự sang
+   kỳ mới (cả khi app đang để mở qua ngày đó).
+ - Chi tiêu nhỏ ghi ngày thật lúc nhập (vd 02/12), nhưng tiền tính vào kỳ đang mở.
+ - Đặt ngày 29-31 mà tháng ngắn hơn thì lấy ngày cuối tháng.
+ - Đổi ngày lương thì sổ tự chuyển về kỳ lương đang chạy.
+ - (10.1) Hàng trên cùng gọn 1 dòng: ô ngày lương đứng trước tháng/năm, bỏ nút ▲▼
+   (đổi tháng: bấm vào ô tháng/năm), nút hoàn tác ↶ in đậm hơn.
+
+THAY ĐỔI Ở BẢN 9 (so với bản 8)
+ - Tách "Điện + ga" thành 2 ô "Tiền ga" và "Tiền điện". Nếu tháng này dòng cũ đã có
+   số thì số đó nằm ở "Tiền điện", tự chia lại phần ga sang "Tiền ga" nếu cần.
+ - Thứ tự mới: Tiền nhà / Tiền học / Điện thoại / Bảo hiểm / Gửi mẹ / Tiền ga /
+   Tiền điện / Xăng xe / Ăn uống / Chi tiêu cá nhân. Khoản tự thêm nằm sau cùng.
+   Dòng "Thẻ tín dụng" trống được bỏ đi (nếu đang có số thì vẫn giữ).
+ - Chỉ tháng hiện tại và các tháng sau được sắp lại; các tháng cũ giữ nguyên.
+ - Mở app: thanh chi tiêu nhỏ dưới các dòng luôn ẩn. Cần thì bấm 📊 để hiện.
+
+THAY ĐỔI Ở BẢN 8 (so với bản 7)
+ - Nút 📊 ẩn/hiện thanh chi tiêu nhỏ; bấm vào thanh ("+ Ghi chi") để mở cửa sổ ghi
+   các lần chi. Ẩn hay hiện số dư KHÔNG thay đổi.
+ - Số tiền chỉ được tính khi bấm "+ Thêm" trong cửa sổ (gõ dở chưa tính).
+ - Số dư = Lương − (khoản chưa tích ✓: tổng các lần chi đã ghi;
+                    khoản đã tích ✓: đủ định mức, hoặc số đã chi nếu lố).
+ - Ô "Đã chi thực tế" đổi thành "Số tiêu dự kiến" = tổng định mức các mục (+ STK).
+ - Dữ liệu bản cũ được tự động chuyển sang, không mất số nào.
+
+CẬP NHẬT TỪ BẢN CŨ MÀ GIỮ DỮ LIỆU
+ - Bản 10 giữ nguyên mã ứng dụng (com.sothuchi.app) và tăng versionCode lên 11,
+   nên cài đè lên app cũ là dữ liệu vẫn còn. KHÔNG gỡ app cũ trước khi cài.
+ - Phải build trên CÙNG máy tính/cùng keystore như bản cũ. Nếu điện thoại báo
+   "xung đột chữ ký / không cài được", hãy Sao lưu trong app cũ trước, rồi mới gỡ
+   app cũ, cài bản 10 và bấm "Khôi phục".
+ - Cho chắc ăn: luôn bấm "Sao lưu" trong app cũ trước khi cài bản mới.
+
+CÁCH TẠO APK
+1. Mở thư mục sothuchiv10.
+2. Mở Android Studio > File > Open > chọn thư mục SoThuChi_Android_v10.
+3. Chờ Gradle sync xong (lần đầu cần internet để tải thư viện).
+   Nếu Android Studio hỏi nâng cấp Android Gradle Plugin / Gradle, bấm đồng ý.
+   Nếu báo thiếu Android SDK 34, bấm "Install" theo gợi ý.
+4. Menu Build > Build Bundle(s) / APK(s) > Build APK(s).
+5. Khi xong bấm "locate", file nằm ở:
+   app/build/outputs/apk/debug/app-debug.apk
+6. Chép file này vào điện thoại và cài (cho phép "cài từ nguồn không rõ").
+
+BẢN PHÁT HÀNH (release, có ký tên)
+   Build > Generate Signed Bundle / APK > APK > tạo keystore mới > chọn "release".
+   GIỮ KỸ file keystore và mật khẩu để cập nhật app sau này.
+
+SỬA GIAO DIỆN / LOGIC
+   Toàn bộ ứng dụng nằm trong 1 file: app/src/main/assets/index.html
+   Sửa file đó rồi Build lại APK.
+
+YÊU CẦU: Android 8.0 trở lên (minSdk 26).
+
+DỮ LIỆU
+   Dữ liệu lưu trong máy (localStorage của ứng dụng). Gỡ cài đặt app sẽ mất dữ liệu,
+   hãy bấm "Sao lưu" định kỳ và gửi file qua Zalo/Kakao.
+   Muốn chuyển dữ liệu từ bản web cũ sang app: sao lưu ở bản cũ, rồi "Khôi phục" trong app.
+   Lưu ý: app dùng địa chỉ riêng nên KHÔNG tự lấy dữ liệu từ bản HTML mở bằng trình duyệt.
+
+CÁC NÚT CHIA SẺ TRONG APP
+   Chia sẻ ảnh / Sao lưu / Xuất Excel đều mở bảng chọn ứng dụng của Android
+   (Zalo, KakaoTalk, Facebook, ...).
